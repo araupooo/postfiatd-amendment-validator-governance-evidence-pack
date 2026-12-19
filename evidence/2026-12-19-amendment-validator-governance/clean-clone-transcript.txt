@@ -1,0 +1,159 @@
+Clean-clone transcript (local staged tree, pre-push; CI repeats this from the public repo at the exact submitted commit)
+date: 2026-12-19
+$ git clone <staged pack> clean-clone && cd clean-clone
+$ git rev-parse HEAD
+f08a08f3f098873c9991f78fd458369d4c0c6867
+$ python3 evidence/2026-12-19-amendment-validator-governance/harness/model.py
+HARNESS PASS: all cases passed
+{
+  "cases": [
+    {
+      "actual": {
+        "trusted_1": 1,
+        "trusted_100": 67,
+        "trusted_35": 23
+      },
+      "case": "amendment_threshold_arithmetic",
+      "expected": {
+        "trusted_1": 1,
+        "trusted_100": 67,
+        "trusted_35": 23
+      },
+      "pass": true
+    },
+    {
+      "actual": [
+        false,
+        false,
+        true
+      ],
+      "case": "below_threshold_activation",
+      "expected": [
+        false,
+        false,
+        true
+      ],
+      "pass": true
+    },
+    {
+      "actual": [
+        79,
+        true,
+        false
+      ],
+      "case": "prefix_threshold_comparison",
+      "expected": [
+        79,
+        true,
+        false
+      ],
+      "pass": true
+    },
+    {
+      "actual": "stalled-below-threshold",
+      "case": "stalled_activation",
+      "expected": "stalled-below-threshold",
+      "pass": true
+    },
+    {
+      "actual": {
+        "blocking_minority_of_100": 33,
+        "veto_possible": true
+      },
+      "case": "minority_veto",
+      "expected": {
+        "blocking_minority_of_100": 33,
+        "veto_possible": true
+      },
+      "pass": true
+    },
+    {
+      "actual": {
+        "unl_100_eff_100": 67,
+        "unl_100_eff_80": 60,
+        "unl_35_eff_35": 24
+      },
+      "case": "validation_quorum_arithmetic",
+      "expected": {
+        "unl_100_eff_100": 67,
+        "unl_100_eff_80": 60,
+        "unl_35_eff_35": 24
+      },
+      "pass": true
+    },
+    {
+      "actual": [
+        true,
+        false
+      ],
+      "case": "quorum_intersection_violations",
+      "expected": [
+        true,
+        false
+      ],
+      "pass": true
+    },
+    {
+      "actual": "unsafe-overlap",
+      "case": "split_validator_lists",
+      "expected": "unsafe-overlap",
+      "pass": true
+    },
+    {
+      "actual": [
+        "valid",
+        "expired"
+      ],
+      "case": "expired_manifests",
+      "expected": [
+        "valid",
+        "expired"
+      ],
+      "pass": true
+    },
+    {
+      "actual": {
+        "duplicates": [
+          "v1",
+          "v2"
+        ],
+        "entries": 5,
+        "unique": 3
+      },
+      "case": "duplicate_validators",
+      "expected": {
+        "duplicates": [
+          "v1",
+          "v2"
+        ],
+        "entries": 5,
+        "unique": 3
+      },
+      "pass": true
+    },
+    {
+      "actual": [
+        "accepted",
+        "stale-rejected",
+        "revoked"
+      ],
+      "case": "manifest_sequence_supersession",
+      "expected": [
+        "accepted",
+        "stale-rejected",
+        "revoked"
+      ],
+      "pass": true
+    }
+  ],
+  "overall_pass": true
+}
+harness exit=0
+$ cd evidence/2026-12-19-amendment-validator-governance && sha256sum -c MANIFEST.sha256
+report.md: OK
+INDEX.md: OK
+harness/model.py: OK
+logs/harness.json: OK
+logs/harness.log: OK
+manifest exit=0
+Note: MANIFEST.sha256 was regenerated after this transcript was captured so that it also covers clean-clone-transcript.txt; CI verifies the final manifest, including the transcript, from a public clean clone at the submitted commit.
